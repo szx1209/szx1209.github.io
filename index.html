@@ -140,6 +140,23 @@
       color: var(--faint); font-size: 13px;
     }
 
+    /* Support links: sit quietly in the footer, never over the content */
+    .support { display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); flex-wrap: wrap; margin-bottom: var(--s5); }
+    .support p { margin: 0; font-size: 14px; color: var(--muted); }
+    .support-links { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+    .support-btn {
+      display: inline-flex; align-items: center; gap: var(--s2);
+      padding: var(--s2) var(--s4); min-height: 40px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+      color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: border-color var(--fast) ease;
+    }
+    .support-btn .heart { color: var(--brand); }
+    .support-btn:hover, .support-btn:focus-visible { border-color: var(--brand); }
+    .support-alt { color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .support-alt:hover, .support-alt:focus-visible { color: var(--text); }
+    .support a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .card:hover, .card:focus-visible { transform: none; } }
   </style>
   <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
@@ -370,7 +387,17 @@
       <p class="note">These run on free servers that go to sleep when nobody is playing. They start waking up as soon as you open this page, so each one is usually ready by the time you pick it.</p>
     </main>
 
-    <footer>© 2026 szx</footer>
+    <footer>
+      <!-- Support links. Payments happen on Ko-fi's and Stripe's own pages, nothing is collected here. -->
+      <div class="support">
+        <p>The games are free. Tips help me keep them running.</p>
+        <div class="support-links">
+          <a class="support-btn" href="https://ko-fi.com/szx88" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> Support my work<span class="sr-only"> on Ko-fi (opens in a new tab)</span></a>
+          <a class="support-alt" href="https://donate.stripe.com/4gM28s9Bj77Zf3Z6nYb7y00" target="_blank" rel="noopener">or tip by card<span class="sr-only"> with Stripe (opens in a new tab)</span></a>
+        </div>
+      </div>
+      © 2026 szx
+    </footer>
   </div>
 
   <script>
