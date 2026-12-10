@@ -17,15 +17,20 @@
   <meta property="og:url" content="https://szx1209.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Fonts are served from this site (no third-party request). */
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
     /* One brand colour (felt green) plus neutrals. Every text colour passes WCAG AA (4.5:1) on its background. */
     :root {
       --bg: #fafafa;
@@ -83,17 +88,20 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s5); }
 
     .card {
+      position: relative;
       display: flex; flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
       overflow: hidden;
-      color: inherit; text-decoration: none;
       transition: border-color var(--fast) ease, transform var(--fast) ease;
     }
-    .card:hover, .card:focus-visible { border-color: var(--brand); transform: translateY(-2px); }
-    .card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .card:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .card:has(.play:focus-visible) { border-color: var(--brand); outline: 2px solid var(--brand); outline-offset: 2px; }
     .card:active { transform: translateY(0); }
+    /* The game name is the link; its ::after stretches over the whole card so anywhere you tap plays. */
+    .play { color: inherit; text-decoration: none; outline: none; }
+    .play::after { content: ""; position: absolute; inset: 0; }
 
     .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--line); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -101,6 +109,7 @@
     .body { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); flex: 1; }
     .meta { font-size: 12px; color: var(--faint); margin: 0; }
     .meta span { white-space: nowrap; }  /* wrap between items, never inside one */
+    .meta span + span::before { content: "·"; margin: 0 .6em; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -125,8 +134,15 @@
     .body p.desc { margin: 0; color: var(--muted); font-size: 15px; }
     .cta {
       margin-top: auto; padding-top: var(--s3);
-      display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap;
+      display: flex; align-items: center; gap: var(--s3); white-space: nowrap;
     }
+    /* "About" goes to the game's own page. It sits above the stretched play link. */
+    .about {
+      position: relative; z-index: 1; margin-left: auto;
+      font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .about:hover, .about:focus-visible { color: var(--text); }
+    .about:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .open {
       font-size: 14px; font-weight: 600; color: var(--brand);
       display: inline-flex; align-items: center; gap: var(--s2);
@@ -157,7 +173,24 @@
     .support-alt:hover, .support-alt:focus-visible { color: var(--text); }
     .support a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .card:hover, .card:focus-visible { transform: none; } }
+    /* Phones: each card becomes a short row (picture left, text right) so more games fit on screen. */
+    @media (max-width: 600px) {
+      .wrap { padding: var(--s7) var(--s4) var(--s6); }
+      .grid { gap: var(--s3); }
+      .card { flex-direction: row; align-items: flex-start; padding: var(--s3); gap: var(--s3); }
+      .thumb { flex: 0 0 112px; border: 0; border-radius: 6px; }
+      .body { padding: 0; gap: var(--s1); min-width: 0; }
+      .body h2 { font-size: 17px; }
+      .body p.desc { font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .cta { padding-top: var(--s1); }
+      .about { padding: var(--s1) 0; }
+      .meta { font-size: 11px; }
+      /* No room for the status words here, so show just the dot. */
+      .status { font-size: 0; gap: 0; }
+      .card:hover { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .card:hover { transform: none; } }
   </style>
   <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
   <script type="application/ld+json">
@@ -302,89 +335,94 @@
       <p class="label">Projects</p>
       <div class="grid">
         <!--
-          Projects are listed oldest first. TO ADD A NEW PROJECT: copy one <a class="card"> block
-          below, paste it at the END of the list, then change the link, picture, year, name and description.
+          Projects are listed oldest first. TO ADD A NEW PROJECT: copy one <article class="card"> block
+          below, paste it at the END of the list, then change the link, pictures, tags, name and description.
+          Leave out the "status" line for games that don't sleep (static sites). Each game also has its own page in a folder.
         -->
-        <a class="card" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/mahjong.jpg" alt="Mahjong logo" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/mahjong-640.webp" srcset="images/mahjong-320.webp 320w, images/mahjong-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Mahjong logo"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
-            <h2>Mahjong</h2>
+            <p class="meta"><span>Friends or bots</span><span>6 rule sets</span></p>
+            <h2><a class="play" href="https://play-mahjong-online-szx.onrender.com/" target="_blank" rel="noopener">Mahjong<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">Play Mahjong online with friends or against bots. Six rule sets, including Hong Kong, Riichi and Taiwanese, plus a tutorial if you're new.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
               <span class="status" data-state="waking">Waking up…</span>
+              <a class="about" href="mahjong/">About<span class="sr-only"> Mahjong</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/billiards.jpg" alt="Silly Billiards logo" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/billiards-640.webp" srcset="images/billiards-320.webp 320w, images/billiards-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Silly Billiards logo"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
-            <h2>Silly Billiards</h2>
+            <p class="meta"><span>Friends or bots</span><span>Power-up cards</span></p>
+            <h2><a class="play" href="https://silly-billiards-szx.onrender.com/" target="_blank" rel="noopener">Silly Billiards<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">Pool where the cards cheat: freeze a ball, curve a shot or slam a pocket shut. Play bots or friends online.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
               <span class="status" data-state="waking">Waking up…</span>
+              <a class="about" href="silly-billiards/">About<span class="sr-only"> Silly Billiards</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/blackjack.jpg" alt="Blackjack home screen" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/blackjack-640.webp" srcset="images/blackjack-320.webp 320w, images/blackjack-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Blackjack home screen"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Online multiplayer</span></p>
-            <h2>Blackjack</h2>
+            <p class="meta"><span>Friends or bots</span><span>Works offline</span></p>
+            <h2><a class="play" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">Blackjack<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
               <span class="status" data-state="waking">Waking up…</span>
+              <a class="about" href="blackjack/">About<span class="sr-only"> Blackjack</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/gumdrop.jpg?v=2" alt="Gumdrop Grand Prix: five animal racers in karts on a candy track" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/gumdrop-640.webp" srcset="images/gumdrop-320.webp 320w, images/gumdrop-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Gumdrop Grand Prix: five animal racers in karts on a candy track" loading="lazy"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Solo vs bots</span></p>
-            <h2>Gumdrop Grand Prix</h2>
+            <p class="meta"><span>Solo vs 5 bots</span><span>Phone steering</span></p>
+            <h2><a class="play" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">Gumdrop Grand Prix<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
               <span class="status" data-state="waking">Waking up…</span>
+              <a class="about" href="gumdrop-grand-prix/">About<span class="sr-only"> Gumdrop Grand Prix</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://anatomy-guesser-szx.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/anatomy.jpg" alt="Anatomy guesser logo with a skeleton and one glowing bone" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/anatomy-640.webp" srcset="images/anatomy-320.webp 320w, images/anatomy-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Anatomy guesser logo with a skeleton and one glowing bone" loading="lazy"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Solo quiz</span></p>
-            <h2>Anatomy guesser</h2>
+            <p class="meta"><span>Solo quiz</span><span>10 bones a round</span></p>
+            <h2><a class="play" href="https://anatomy-guesser-szx.onrender.com/" target="_blank" rel="noopener">Anatomy guesser<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">A bone lights up on a 3D skeleton. Turn it, zoom in and pick its name. Ten bones a round, and it keeps track of your streak.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
-              <span class="status" data-state="waking">Waking up…</span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
+              <a class="about" href="anatomy-guesser/">About<span class="sr-only"> Anatomy guesser</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://aquarium-szx.onrender.com/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/aquarium.jpg" alt="Aquarium: blue tangs, yellow tangs and clownfish swimming over a sandy sea floor" loading="lazy"></div>
+        <article class="card">
+          <div class="thumb"><img src="images/aquarium-640.webp" srcset="images/aquarium-320.webp 320w, images/aquarium-640.webp 640w" sizes="(max-width: 600px) 112px, (max-width: 631px) 92vw, (max-width: 960px) 46vw, 290px" width="640" height="400" alt="Aquarium: blue tangs, yellow tangs and clownfish swimming over a sandy sea floor" loading="lazy"></div>
           <div class="body">
-            <p class="meta"><span>2026</span> · <span>Browser game</span> · <span>Virtual fish tank</span></p>
-            <h2>Aquarium</h2>
+            <p class="meta"><span>Solo</span><span>Needs sign-in</span></p>
+            <h2><a class="play" href="https://aquarium-szx.onrender.com/" target="_blank" rel="noopener">Aquarium<span class="sr-only"> (opens in a new tab)</span></a></h2>
             <p class="desc">A 3D ocean tank with fish of your own. Sign in, name them and feed them, and they grow a little over the weeks. Click a fish to follow it up close.</p>
             <div class="cta">
-              <span class="open">Play now <span class="arrow">→</span><span class="sr-only"> (opens in a new tab)</span></span>
-              <span class="status" data-state="waking">Waking up…</span>
+              <span class="open" aria-hidden="true">Play now <span class="arrow">→</span></span>
+              <a class="about" href="aquarium/">About<span class="sr-only"> Aquarium</span></a>
             </div>
           </div>
-        </a>
+        </article>
       </div>
 
-      <p class="note">These run on free servers that go to sleep when nobody is playing. They start waking up as soon as you open this page, so each one is usually ready by the time you pick it.</p>
+      <p class="note">Some of these run on free servers that go to sleep when nobody is playing. They start waking up as soon as you open this page, so they are usually ready by the time you pick one.</p>
     </main>
 
     <footer>
@@ -412,7 +450,7 @@
         status.dataset.state = state; status.textContent = text;
       }
       var timer = setTimeout(function () { set("slow", "Still starting"); }, 90000);
-      fetch(card.href, { mode: "no-cors", cache: "no-store" })
+      fetch(card.querySelector(".play").href, { mode: "no-cors", cache: "no-store" })
         .then(function () { clearTimeout(timer); set("ready", "Ready"); })
         .catch(function () { clearTimeout(timer); status.hidden = true; });  // can't tell, so show nothing
     });
