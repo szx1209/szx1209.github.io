@@ -156,6 +156,9 @@
       color: var(--faint); font-size: 13px;
     }
 
+    .foot { margin: 0; display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+    .visits { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 12px; }
+
     /* Support links: sit quietly in the footer, never over the content */
     .support { display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); flex-wrap: wrap; margin-bottom: var(--s5); }
     .support p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -434,7 +437,7 @@
           <a class="support-alt" data-goatcounter-click="support-card" href="https://donate.stripe.com/4gM28s9Bj77Zf3Z6nYb7y00" target="_blank" rel="noopener">or tip by card<span class="sr-only"> with Stripe (opens in a new tab)</span></a>
         </div>
       </div>
-      © 2026 szx
+      <p class="foot"><span>© 2026 szx</span><span class="visits" hidden></span></p>
     </footer>
   </div>
 
@@ -454,6 +457,18 @@
         .then(function () { clearTimeout(timer); set("ready", "Ready"); })
         .catch(function () { clearTimeout(timer); status.hidden = true; });  // can't tell, so show nothing
     });
+  </script>
+  <script>
+    // Show the site's total visits in the footer. Stays hidden if the number can't be loaded.
+    fetch("https://szx.goatcounter.com/counter/TOTAL.json")
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var el = document.querySelector(".visits");
+        if (!d || !d.count) return;
+        el.textContent = d.count + (d.count === "1" ? " visit" : " visits");
+        el.hidden = false;
+      })
+      .catch(function () {});
   </script>
   <!-- Visitor counter (GoatCounter: no cookies, no personal data). Also counts clicks on links with data-goatcounter-click. -->
   <script data-goatcounter="https://szx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
