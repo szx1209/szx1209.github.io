@@ -114,6 +114,20 @@
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
+    /* Support links: sit quietly in the footer, never over the content */
+    .support { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    .support p { margin: 0; font-size: 14px; color: var(--muted); }
+    .support-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .support-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; min-height: 40px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+      color: var(--text); font-size: 14px; font-weight: 500; text-decoration: none;
+      transition: border-color .2s ease;
+    }
+    .support-btn:hover, .support-btn:focus-visible { border-color: var(--text); }
+    .support-alt { color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .support-alt:hover, .support-alt:focus-visible { color: var(--text); }
   </style>
   <!-- Tells Google these are games. If you add a game, add it here too (copy one entry). -->
   <script type="application/ld+json">
@@ -325,7 +339,17 @@
       <p class="note">Projects run on free servers. If one takes up to a minute to load, its server is starting up.</p>
     </main>
 
-    <footer>© 2026 szx</footer>
+    <footer>
+      <!-- Support links. Payments happen on Ko-fi's and Stripe's own pages, nothing is collected here. -->
+      <div class="support">
+        <p>The games are free. Tips help me keep them running.</p>
+        <div class="support-links">
+          <a class="support-btn" href="https://ko-fi.com/szx88" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support my work<span class="sr-only"> on Ko-fi (opens in a new tab)</span></a>
+          <a class="support-alt" href="https://donate.stripe.com/4gM28s9Bj77Zf3Z6nYb7y00" target="_blank" rel="noopener">or tip by card<span class="sr-only"> with Stripe (opens in a new tab)</span></a>
+        </div>
+      </div>
+      © 2026 szx
+    </footer>
   </div>
 
   <script>
