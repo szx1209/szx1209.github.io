@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Blackjack online free, with friends or bots · szx</title>
+  <meta name="description" content="Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.">
+  <link rel="canonical" href="https://szx1209.github.io/blackjack/">
+  <meta property="og:title" content="Blackjack · szx">
+  <meta property="og:description" content="Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.">
+  <meta property="og:image" content="https://szx1209.github.io/images/blackjack.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:site_name" content="szx">
+  <meta property="og:url" content="https://szx1209.github.io/blackjack/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/game.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Blackjack",
+  "url": "https://blackjack-szx.onrender.com/",
+  "mainEntityOfPage": "https://szx1209.github.io/blackjack/",
+  "image": "https://szx1209.github.io/images/blackjack.jpg",
+  "description": "Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.",
+  "playMode": "MultiPlayer",
+  "gamePlatform": "Web browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "szx"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <p class="back"><a href="/">← All games</a></p>
+
+    <main>
+      <p class="meta"><span>Friends or bots</span><span>Works offline</span></p>
+      <h1>Blackjack</h1>
+      <p class="lead">Pick a table from six rule presets, Vegas Strip to European. Play with friends online or with bots, see strategy hints, and keep playing offline.</p>
+      <div class="play-row">
+        <a class="play-btn" href="https://blackjack-szx.onrender.com/" target="_blank" rel="noopener">Play now <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <span class="status" data-state="waking">Waking up…</span>
+      </div>
+      <div class="hero"><img src="../images/blackjack.jpg" srcset="../images/blackjack-640.webp 640w, ../images/blackjack.jpg 1200w" sizes="(max-width: 720px) 92vw, 672px" width="1200" height="750" alt="Blackjack home screen"></div>
+
+      <h2>What's in it</h2>
+      <ul class="points">
+        <li>Six rule presets, from Vegas Strip to European.</li>
+        <li>Play with friends online or with bots.</li>
+        <li>Strategy hints while you play.</li>
+        <li>Keeps working when you are offline.</li>
+      </ul>
+
+      <h2>Good to know</h2>
+      <p>Free, runs in your browser on a phone or computer, nothing to download. It runs on a free server that sleeps when nobody is playing, so the first load can take up to a minute. It started waking up when you opened this page.</p>
+
+      <h2>More games</h2>
+      <ul class="more">
+        <li><a href="../mahjong/">Mahjong</a></li>
+        <li><a href="../silly-billiards/">Silly Billiards</a></li>
+        <li><a href="../gumdrop-grand-prix/">Gumdrop Grand Prix</a></li>
+        <li><a href="../anatomy-guesser/">Anatomy guesser</a></li>
+        <li><a href="../aquarium/">Aquarium</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <div class="support">
+        <p>The games are free. Tips help me keep them running.</p>
+        <div class="support-links">
+          <a class="support-btn" href="https://ko-fi.com/szx88" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> Support my work<span class="sr-only"> on Ko-fi (opens in a new tab)</span></a>
+          <a class="support-alt" href="https://donate.stripe.com/4gM28s9Bj77Zf3Z6nYb7y00" target="_blank" rel="noopener">or tip by card<span class="sr-only"> with Stripe (opens in a new tab)</span></a>
+        </div>
+      </div>
+      © 2026 szx
+    </footer>
+  </div>
+  <script>
+    // Wake the game server while the visitor reads, and show when it is ready.
+    document.documentElement.classList.add("js");
+    (function () {
+      var link = document.querySelector(".play-btn"), status = document.querySelector(".status");
+      function set(state, text) { if (status.dataset.state !== "ready") { status.dataset.state = state; status.textContent = text; } }
+      var timer = setTimeout(function () { set("slow", "Still starting"); }, 90000);
+      fetch(link.href, { mode: "no-cors", cache: "no-store" })
+        .then(function () { clearTimeout(timer); set("ready", "Ready"); })
+        .catch(function () { clearTimeout(timer); status.hidden = true; });
+    })();
+  </script>
+</body>
+</html>

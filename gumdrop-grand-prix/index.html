@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gumdrop Grand Prix: free kart racing game in your browser · szx</title>
+  <meta name="description" content="A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.">
+  <link rel="canonical" href="https://szx1209.github.io/gumdrop-grand-prix/">
+  <meta property="og:title" content="Gumdrop Grand Prix · szx">
+  <meta property="og:description" content="A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.">
+  <meta property="og:image" content="https://szx1209.github.io/images/gumdrop.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:site_name" content="szx">
+  <meta property="og:url" content="https://szx1209.github.io/gumdrop-grand-prix/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/game.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Gumdrop Grand Prix",
+  "url": "https://gumdrop-racing-game.onrender.com/",
+  "mainEntityOfPage": "https://szx1209.github.io/gumdrop-grand-prix/",
+  "image": "https://szx1209.github.io/images/gumdrop.jpg",
+  "description": "A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.",
+  "playMode": "SinglePlayer",
+  "gamePlatform": "Web browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "szx"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <p class="back"><a href="/">← All games</a></p>
+
+    <main>
+      <p class="meta"><span>Solo vs 5 bots</span><span>Phone steering</span></p>
+      <h1>Gumdrop Grand Prix</h1>
+      <p class="lead">A candy-colored kart race against five rivals. Drift for boosts, grab items, and use your phone as a tilt steering wheel by scanning a QR code.</p>
+      <div class="play-row">
+        <a class="play-btn" href="https://gumdrop-racing-game.onrender.com/" target="_blank" rel="noopener">Play now <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <span class="status" data-state="waking">Waking up…</span>
+      </div>
+      <div class="hero"><img src="../images/gumdrop.jpg?v=2" srcset="../images/gumdrop-640.webp 640w, ../images/gumdrop.jpg?v=2 1200w" sizes="(max-width: 720px) 92vw, 672px" width="1200" height="750" alt="Gumdrop Grand Prix: five animal racers in karts on a candy track"></div>
+
+      <h2>What's in it</h2>
+      <ul class="points">
+        <li>Race five rivals on a candy track.</li>
+        <li>Drift for boosts and grab items.</li>
+        <li>Scan a QR code to use your phone as a tilt steering wheel.</li>
+      </ul>
+
+      <h2>Good to know</h2>
+      <p>Free, runs in your browser on a phone or computer, nothing to download. It runs on a free server that sleeps when nobody is playing, so the first load can take up to a minute. It started waking up when you opened this page.</p>
+
+      <h2>More games</h2>
+      <ul class="more">
+        <li><a href="../mahjong/">Mahjong</a></li>
+        <li><a href="../silly-billiards/">Silly Billiards</a></li>
+        <li><a href="../blackjack/">Blackjack</a></li>
+        <li><a href="../anatomy-guesser/">Anatomy guesser</a></li>
+        <li><a href="../aquarium/">Aquarium</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <div class="support">
+        <p>The games are free. Tips help me keep them running.</p>
+        <div class="support-links">
+          <a class="support-btn" href="https://ko-fi.com/szx88" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> Support my work<span class="sr-only"> on Ko-fi (opens in a new tab)</span></a>
+          <a class="support-alt" href="https://donate.stripe.com/4gM28s9Bj77Zf3Z6nYb7y00" target="_blank" rel="noopener">or tip by card<span class="sr-only"> with Stripe (opens in a new tab)</span></a>
+        </div>
+      </div>
+      © 2026 szx
+    </footer>
+  </div>
+  <script>
+    // Wake the game server while the visitor reads, and show when it is ready.
+    document.documentElement.classList.add("js");
+    (function () {
+      var link = document.querySelector(".play-btn"), status = document.querySelector(".status");
+      function set(state, text) { if (status.dataset.state !== "ready") { status.dataset.state = state; status.textContent = text; } }
+      var timer = setTimeout(function () { set("slow", "Still starting"); }, 90000);
+      fetch(link.href, { mode: "no-cors", cache: "no-store" })
+        .then(function () { clearTimeout(timer); set("ready", "Ready"); })
+        .catch(function () { clearTimeout(timer); status.hidden = true; });
+    })();
+  </script>
+</body>
+</html>
